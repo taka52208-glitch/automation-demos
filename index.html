@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>業務自動化ツール 動作デモ｜酒井</title>
+<meta name="description" content="ブラウザ操作からExcel出力までの自動化と、音声の無音カット。実際に動かして測った数字を載せています。">
+<style>
+:root{
+  --bg:#fbfbf9; --fg:#1d2024; --muted:#5d6570; --line:#e2e2dc;
+  --accent:#1f5f8b; --warn:#b4341f; --card:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  line-height:1.9;font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap{padding-top:44px;padding-bottom:36px}
+h1{font-size:28px;line-height:1.5;margin:0 0 14px;letter-spacing:.01em}
+.lead{color:var(--muted);margin:0;font-size:15px}
+h2{font-size:21px;margin:60px 0 6px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .n{color:var(--accent);font-size:14px;display:block;letter-spacing:.14em;margin-bottom:6px}
+h3{font-size:17px;margin:34px 0 10px}
+p{margin:14px 0}
+.note{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:22px 0}
+.kpi{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.kpi>div{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.kpi .v span{font-size:14px;font-weight:400;margin-left:2px}
+.kpi .k{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f3f3ee;font-weight:600;white-space:nowrap}
+td.bad{color:var(--warn);font-weight:700}
+td.good{font-weight:700}
+figure{margin:22px 0}
+img,video{max-width:100%;display:block;border:1px solid var(--line);border-radius:4px;background:#fff}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.pair{display:flex;gap:16px;flex-wrap:wrap}
+.pair figure{flex:1 1 320px;margin:0}
+ul{padding-left:1.3em;margin:14px 0}
+li{margin:6px 0}
+a{color:var(--accent)}
+.dl{display:inline-block;border:1px solid var(--accent);color:var(--accent);
+  border-radius:4px;padding:8px 16px;text-decoration:none;font-size:14px;margin:6px 0}
+.dl:hover{background:var(--accent);color:#fff}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:26px;color:var(--muted);font-size:13px}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#15171a;--fg:#e8e8e4;--muted:#9aa2ab;--line:#2e3238;--accent:#7fb6dd;--warn:#e8826e;--card:#1c1f23}
+  header{background:#1c1f23}
+  th{background:#23272c}
+  table{background:#1c1f23}
+  .kpi>div{background:#1c1f23}
+  img,video{background:#1c1f23}
+}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#e8e8e4;--muted:#9aa2ab;--line:#2e3238;--accent:#7fb6dd;--warn:#e8826e;--card:#1c1f23}
+:root[data-theme="light"]{--bg:#fbfbf9;--fg:#1d2024;--muted:#5d6570;--line:#e2e2dc;--accent:#1f5f8b;--warn:#b4341f;--card:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>業務自動化ツール 動作デモ</h1>
+    <p class="lead">
+      実際に動かして、出た数字をそのまま載せています。見込みや概算ではありません。<br>
+      いずれもこちらで作って動かしているもので、ご依頼いただく前に動作をご確認いただけます。
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2><span class="n">DEMO 1</span>ブラウザ操作から Excel 出力までの自動化</h2>
+
+<p>
+ログインが必要な画面を開き、ページを順に送りながら一覧を読み取って、Excel に書き出すまでを自動で行います。
+</p>
+
+<div class="kpi">
+  <div><div class="v">5<span>秒</span></div><div class="k">ログインから<br>Excel出力まで</div></div>
+  <div><div class="v">3<span>ページ</span></div><div class="k">自動でページ送り</div></div>
+  <div><div class="v">60<span>件</span></div><div class="k">取得した明細</div></div>
+  <div><div class="v">2<span>シート</span></div><div class="k">明細と<br>取引先別の集計</div></div>
+</div>
+
+<p class="note">
+※ 画面表示をオフにした場合の実測です。動きを見せながら実行する場合はブラウザの描画ぶんだけ時間がかかります。
+</p>
+
+<div class="pair">
+  <figure>
+    <img src="01_login.png" alt="デモ用サイトのログイン画面">
+    <figcaption>① ID とパスワードを自動で入力してログインします。</figcaption>
+  </figure>
+  <figure>
+    <img src="02_orders.png" alt="受注一覧の画面">
+    <figcaption>② 一覧を読み取り、次のページへ送る動作を繰り返します。</figcaption>
+  </figure>
+</div>
+
+<h3>出力される Excel</h3>
+
+<p>2 枚のシートが出ます。実物をそのまま置いてありますので、ダウンロードしてご確認いただけます。</p>
+
+<div class="scroll">
+<table>
+  <tr><th>シート</th><th>中身</th></tr>
+  <tr><td>受注明細</td><td>60 件。ヘッダー固定・オートフィルタ・金額のカンマ書式・合計行つき</td></tr>
+  <tr><td>取引先別集計</td><td>取引先ごとの件数と金額合計を、金額の多い順に並べたもの</td></tr>
+</table>
+</div>
+
+<p><a class="dl" href="sample_output.xlsx" download>出力された Excel を見る（9 KB）</a></p>
+
+<div class="card">
+  <h3 style="margin-top:0">対象のサイトに合わせるときに触る箇所</h3>
+  <p>変更するのは 3 か所だけです。そのため、画面の構造さえ分かれば短期間で合わせられます。</p>
+  <ul>
+    <li>ログインフォームの入力欄</li>
+    <li>一覧が表示されたことを判定する箇所</li>
+    <li>読み取る行と列の指定</li>
+  </ul>
+  <p class="note" style="margin-bottom:0">
+    着手前に、対象サイトの利用規約で自動取得が認められているかを必ず確認いたします。
+    禁止されている場合はお請けいたしません。
+    ログイン情報はお預かりせず、ツールの入力欄にご本人に入れていただく形にいたします。
+  </p>
+</div>
+
+<h2><span class="n">DEMO 2</span>音声・動画の無音カット</h2>
+
+<p>
+動画や音声から無音の部分を自動で見つけ、取り除いて書き出します。
+このデモでお見せしたいのは「動きます」ということではなく、
+<strong>設定を固定すると現場のファイルで失敗する</strong>という一点です。
+</p>
+
+<h3>同じ設定が、部屋を変えただけで無力になります</h3>
+
+<p>
+用意したのは <strong>中身がまったく同じで、暗騒音だけが違う 2 本</strong>です。
+どちらも話している区間が 30 秒、無音が 30 秒。
+片方は静かな部屋（暗騒音 −49.5dB）、もう片方はエアコンの効いた部屋（−35.5dB）です。
+</p>
+
+<div class="scroll">
+<table>
+  <tr><th>入力</th><th>しきい値</th><th>検出した無音</th><th>書き出し後の長さ</th></tr>
+  <tr><td>うるさい部屋</td><td>固定 −40dB</td><td class="bad">0 か所</td><td class="bad">60.00 秒（1 秒も切れない）</td></tr>
+  <tr><td>うるさい部屋</td><td>自動 −27.5dB</td><td>5 か所・27.5 秒</td><td class="good">32.52 秒</td></tr>
+  <tr><td>静かな部屋</td><td>自動 −41.5dB</td><td>5 か所・27.5 秒</td><td class="good">32.52 秒</td></tr>
+</table>
+</div>
+
+<p>
+<strong>同じ −40dB という設定が、片方では正しく、もう片方では完全に無力になります。</strong>
+このツールは 0.05 秒ごとに音量を全部測り、その下位 10% を「このファイルが静かなときの音量」とみなして、
+そこから +8dB をしきい値にしています。だから部屋が変わっても結果が変わりません。
+</p>
+
+<div class="pair">
+  <figure>
+    <video src="sample_noisy_fixed40.mp4" controls preload="metadata"></video>
+    <figcaption>固定 −40dB で処理したもの。<strong>60.00 秒のまま、1 秒も切れていません。</strong></figcaption>
+  </figure>
+  <figure>
+    <video src="sample_noisy_auto.mp4" controls preload="metadata"></video>
+    <figcaption>同じファイルを自動しきい値で処理したもの。<strong>32.52 秒</strong>になっています。</figcaption>
+  </figure>
+</div>
+
+<h3>「無劣化」と「精度優先」は、後から変えられません</h3>
+
+<p>
+同じ入力・同じ検出結果でも、書き出し方式で結果がまったく違います。
+</p>
+
+<div class="scroll">
+<table>
+  <tr><th>方式</th><th>狙った長さ</th><th>実測</th><th>処理時間</th></tr>
+  <tr><td>精度優先（再エンコード）</td><td>32.5 秒</td><td class="good">32.52 秒</td><td>3.9〜5.1 秒</td></tr>
+  <tr><td>無劣化（再エンコードなし）</td><td>32.5 秒</td><td class="bad">50.58 秒</td><td>3.9 秒</td></tr>
+</table>
+</div>
+
+<p>
+無劣化では、カット位置をキーフレームより細かく置けません。
+このサンプルはキーフレームが 5 秒に 1 枚なので、<strong>18 秒ぶんが切り残ります。</strong>
+「画質を落とさず速く」と「狙ったところで正確に」は両立しないため、
+そのまま投稿されるのか、編集ソフトへ渡す素材なのかを、着手前にお決めいただく必要があります。
+</p>
+
+<h3>何をどう切ったかが、後から読めます</h3>
+
+<p>
+書き出すたびに、カットした区間と残した区間を秒単位で記録したログが出ます。
+「ここは切らないでほしい」というご指摘を、設定に翻訳して反映できます。
+</p>
+
+<div class="card">
+  <h3 style="margin-top:0">正直に書いておきます</h3>
+  <ul>
+    <li><strong>音声認識のAIモデル（発話区間検出）は使っていません。</strong>
+      無音カットは音響レベルの解析で足ります。AI による判定が要件に入る場合は、
+      学習済みモデルを組み込む追加作業になります。</li>
+    <li><strong>Windows で確認しています。</strong>
+      macOS 版の配布（コード署名・公証）は経験がございません。</li>
+    <li>サンプルは合成音です。実際の収録では、咳や紙の音のような
+      「無音ではないが要らない音」が残ります。そこは確認画面で人が落とす前提の設計です。</li>
+  </ul>
+</div>
+
+<h2><span class="n">ABOUT</span>ご依頼について</h2>
+
+<ul>
+  <li>成果物で区切れる単発のご依頼を承っております。</li>
+  <li>日中に別の業務がございますため、作業は平日の夜間と土日に行います。
+    お打ち合わせは 20 時以降か土日でしたら問題ございません。</li>
+  <li>進捗のご報告は、毎日 20 時までに必ず 1 回差し上げます。
+    数時間ご返信がない場合も作業は進んでおります。</li>
+  <li>できないことは、お見積りの段階で正直にお伝えいたします。</li>
+</ul>
+
+<p class="note">
+このページで使用している画面・音声は、すべてデモ用に自分で作ったものです。
+実在するサイトや、お客様からお預かりしたデータは一切含まれておりません。
+</p>
+
+<footer>
+  酒井｜Web システム開発・業務自動化（愛知県）
+</footer>
+
+</div>
+</body>
+</html>
